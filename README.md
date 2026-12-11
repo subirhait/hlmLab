@@ -253,12 +253,14 @@ https://doi.org/10.32614/CRAN.package.hlmLab | Source: https://github.com/subirh
 ```
 
 ---
-
-## Contributing
+ ## Contributing
 
 Bug reports and feature requests are welcome at the [issue tracker](https://github.com/subirhait/hlmLab/issues). Please include a minimal reproducible example with any bug report.
 
+If you use hlmLab or the Shiny app in a course or workshop, I would like to hear about it: haitsubi@msu.edu. Feedback from instructors shapes the next version.
+
 ---
+ 
 
 ## License
 
