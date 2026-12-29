@@ -518,7 +518,10 @@ server <- function(input, output, session) {
     input$run,
     {
       d <- source_data()
-      req(input$cluster, input$outcome, input$x_l1)
+      validate(need(
+        !is.null(input$cluster) && !is.null(input$outcome) && !is.null(input$x_l1),
+        "The variable menus were still loading. Click RUN / Update analysis again."
+      ))
 
       validate(
         need(input$cluster %in% names(d), "Select a valid cluster variable."),
@@ -578,8 +581,8 @@ server <- function(input, output, session) {
   })
 
   output$decomposition_text <- renderPrint({
-    req(decomposition())
-    print(decomposition())
+    dec <- decomposition()
+    print(dec)
   })
 
   output$decomposition_plot <- renderPlot({
@@ -612,8 +615,9 @@ server <- function(input, output, session) {
   })
 
   output$icc_text <- renderPrint({
+    ic <- icc_result()
     cat(sprintf("Average observed cluster size: %.2f\n\n", average_cluster_size()))
-    print(icc_result())
+    print(ic)
   })
 
   output$icc_plot <- renderPlot({
@@ -697,9 +701,10 @@ server <- function(input, output, session) {
   })
 
   output$context_text <- renderPrint({
-    print(context_result())
-    v <- stats::vcov(contextual_model())
+    ctx <- context_result()
     md <- mundlak_data()
+    v <- stats::vcov(contextual_model())
+    print(ctx)
     covariance <- v[md$mean_name, md$within_name]
     cat(sprintf("\nFixed-effect covariance used in the contrast: %.6g\n", covariance))
   })
